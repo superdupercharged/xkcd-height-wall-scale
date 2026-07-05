@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>xkcd Height Wall Calculator</title>
+    <style>
+        body { font-family: monospace; max-width: 800px; margin: 40px auto; padding: 20px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        input { padding: 5px; width: 200px; }
+        button { padding: 10px; }
+    </style>
+</head>
+<body>
+    <h1>xkcd 482 Height Wall Scale</h1>
+    <p>Calculate positions for a 5m wall (Mars at top). Log scale from ~1.7m ground level.</p>
+
+    <label>h (meters): <input type="number" id="h" value="384400000" step="1"></label>
+    <button onclick="calc()">Calculate Position</button>
+    <p id="result"></p>
+
+    <h2>Precomputed Key Positions</h2>
+    <table id="table"></table>
+
+    <script>
+        const h_min = 1.7;
+        const h_mars = 1.33e11;
+        const wall = 5.0;
+        const log_range = Math.log10(h_mars / h_min);
+
+        const objects = [
+            ["Ground / Humans", 1.7],
+            ["Great Pyramid", 140],
+            ["Eiffel Tower", 325],
+            ["Burj Khalifa", 828],
+            ["Mount Everest", 8848],
+            ["Airliners", 12000],
+            ["Kármán line", 100000],
+            ["ISS", 422500],
+            ["Moon", 3.844e8],
+            ["Venus", 1.14e11],
+            ["Mars", 1.33e11],
+            ["Sun", 1.49e11],
+            ["Jupiter", 9.28e11],
+            ["Saturn", 1.67e12]
+        ];
+
+        function calc() {
+            const h = parseFloat(document.getElementById('h').value);
+            if (h <= 0) return;
+            let s = 0;
+            if (h > h_min) s = wall * Math.log10(h / h_min) / log_range;
+            document.getElementById('result').innerHTML = `Position for ${h.toExponential(2)} m: <strong>${s.toFixed(2)} m</strong> from bottom`;
+        }
+
+        // Build table
+        let html = '<tr><th>Object</th><th>h (m)</th><th>Position (m)</th></tr>';
+        for (let [name, h] of objects) {
+            let s = h <= h_min ? 0 : wall * Math.log10(h / h_min) / log_range;
+            html += `<tr><td>${name}</td><td>${h.toExponential(2)}</td><td>${s.toFixed(2)}</td></tr>`;
+        }
+        document.getElementById('table').innerHTML = html;
+    </script>
+    <p><a href="wall_scale.py">Download Python version</a></p>
+</body>
+</html>
