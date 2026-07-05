@@ -5,16 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>xkcd Height Wall Calculator</title>
     <style>
-        body { font-family: monospace; max-width: 800px; margin: 40px auto; padding: 20px; }
-        table { border-collapse: collapse; width: 100%; }
-        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
-        input { padding: 5px; width: 200px; }
-        button { padding: 10px; }
+        body { 
+            font-family: monospace; 
+            max-width: 800px; 
+            margin: 40px auto; 
+            padding: 20px; 
+            background: #121212; 
+            color: #e0e0e0; 
+        }
+        h1, h2 { color: #bb86fc; }
+        table { 
+            border-collapse: collapse; 
+            width: 100%; 
+            background: #1e1e1e; 
+        }
+        th, td { 
+            border: 1px solid #444; 
+            padding: 8px; 
+            text-align: left; 
+        }
+        th { background: #2a2a2a; }
+        input { 
+            padding: 8px; 
+            width: 220px; 
+            background: #2a2a2a; 
+            color: #e0e0e0; 
+            border: 1px solid #555; 
+        }
+        button { 
+            padding: 10px 16px; 
+            background: #bb86fc; 
+            color: #121212; 
+            border: none; 
+            cursor: pointer; 
+            font-weight: bold;
+        }
+        button:hover { background: #9f6eff; }
+        #result { margin-top: 15px; font-size: 1.1em; }
+        a { color: #bb86fc; }
     </style>
 </head>
 <body>
-    <h1>xkcd 482 Height Wall Scale</h1>
-    <p>Calculate positions for a 5m wall (Mars at top). Log scale from ~1.7m ground level.</p>
+    <h1>xkcd 482 Height Wall Calculator</h1>
+    <p>Dark mode edition. Log scale for your 5m wall (Mars at the top).</p>
 
     <label>h (meters): <input type="number" id="h" value="384400000" step="1"></label>
     <button onclick="calc()">Calculate Position</button>
@@ -62,6 +95,6 @@
         }
         document.getElementById('table').innerHTML = html;
     </script>
-    <p><a href="wall_scale.py">Download Python version</a></p>
+    <p><a href="wall_scale.py">Download Python version</a> | <a href="https://xkcd.com/482/">Original xkcd</a></p>
 </body>
 </html>
